@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Minimal dark rounded-pixel badge -->
+  <rect x="1" y="0" width="14" height="16" fill="#0F172A"/>
+  <rect x="0" y="1" width="16" height="14" fill="#0F172A"/>
+
+  <!-- Subtle inner border glow -->
+  <rect x="1" y="1" width="14" height="14" fill="#131C2E"/>
+
+  <!-- Playful tiny pixel debate spark / speech pop above center -->
+  <rect x="7" y="2" width="2" height="1" fill="#FDE047"/>
+  <rect x="6" y="3" width="4" height="1" fill="#FACC15"/>
+  <rect x="7" y="4" width="2" height="1" fill="#FDE047"/>
+
+  <!-- Three tiny minimal pixel partners (Emerald, Amber, Indigo) -->
+  <!-- Left: Growth -->
+  <rect x="2" y="6" width="3" height="3" fill="#10B981"/>
+  <rect x="3" y="7" width="1" height="1" fill="#ECFDF5"/>
+  <rect x="2" y="9" width="3" height="2" fill="#047857"/>
+
+  <!-- Center: CFO -->
+  <rect x="6" y="5" width="4" height="3" fill="#F59E0B"/>
+  <rect x="7" y="6" width="1" height="1" fill="#0F172A"/>
+  <rect x="8" y="6" width="1" height="1" fill="#0F172A"/>
+  <rect x="6" y="8" width="4" height="3" fill="#B45309"/>
+
+  <!-- Right: Ops -->
+  <rect x="11" y="6" width="3" height="3" fill="#6366F1"/>
+  <rect x="12" y="7" width="1" height="1" fill="#EEF2FF"/>
+  <rect x="11" y="9" width="3" height="2" fill="#3730A3"/>
+
+  <!-- Crisp mini pixel boardroom table -->
+  <rect x="1" y="11" width="14" height="2" fill="#E2E8F0"/>
+  <rect x="1" y="11" width="14" height="1" fill="#FFFFFF"/>
+  <!-- Cute coffee/laptop glint on table -->
+  <rect x="3" y="10" width="1" height="1" fill="#34D399"/>
+  <rect x="12" y="10" width="1" height="1" fill="#818CF8"/>
+  <!-- Table shadow -->
+  <rect x="2" y="13" width="12" height="1" fill="#475569"/>
+</svg>
