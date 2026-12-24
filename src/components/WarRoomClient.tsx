@@ -33,36 +33,6 @@ import {
   useSoundEnabled,
 } from "@/lib/soundEffects";
 
-const CAST_STORAGE_KEY = "warroom-cast-v3";
-
-const castListeners = new Set<() => void>();
-function emitCastChange() {
-  castListeners.forEach((cb) => cb());
-}
-function subscribeCast(callback: () => void) {
-  castListeners.add(callback);
-  return () => {
-    castListeners.delete(callback);
-  };
-}
-function getCastSnapshot(): string {
-  try {
-    const raw = localStorage.getItem(CAST_STORAGE_KEY);
-    if (raw) return raw;
-  } catch {
-    // ignore storage errors
-  }
-  return JSON.stringify({
-    names: DEFAULT_PERSONA_NAMES,
-    styles: DEFAULT_PERSONA_STYLES,
-  });
-}
-function getCastServerSnapshot(): string {
-  return JSON.stringify({
-    names: DEFAULT_PERSONA_NAMES,
-    styles: DEFAULT_PERSONA_STYLES,
-  });
-}
 const subscribeNoop = () => () => {};
 const getIsClient = () => true;
 const getIsServer = () => false;
@@ -115,27 +85,21 @@ function BrandPixelMark() {
 
 export function WarRoomClient() {
   const isClient = useSyncExternalStore(subscribeNoop, getIsClient, getIsServer);
-  const castJson = useSyncExternalStore(
-    subscribeCast,
-    getCastSnapshot,
-    getCastServerSnapshot
-  );
 
-  let parsedNames: Partial<Record<PersonaId, unknown>> = DEFAULT_PERSONA_NAMES;
-  let parsedStyles: Partial<Record<PersonaId, unknown>> = DEFAULT_PERSONA_STYLES;
-  try {
-    const parsed = JSON.parse(castJson) as {
-      names?: Partial<Record<PersonaId, unknown>>;
-      styles?: Partial<Record<PersonaId, unknown>>;
-    };
-    if (parsed?.names) parsedNames = parsed.names;
-    if (parsed?.styles) parsedStyles = parsed.styles;
-  } catch {
-    parsedNames = DEFAULT_PERSONA_NAMES;
-    parsedStyles = DEFAULT_PERSONA_STYLES;
-  }
-  const personaNames: PersonaNames = sanitizePersonaNames(parsedNames);
-  const personaStyles: PersonaStyles = sanitizePersonaStyles(parsedStyles);
+  // Always start with default characters on every page load / refresh (never persist cameos across reloads)
+  const [personaNames, setPersonaNames] = useState<PersonaNames>(DEFAULT_PERSONA_NAMES);
+  const [personaStyles, setPersonaStyles] = useState<PersonaStyles>(DEFAULT_PERSONA_STYLES);
+
+  // Clean up any legacy persisted cast keys from earlier versions
+  useEffect(() => {
+    try {
+      localStorage.removeItem("warroom-cast");
+      localStorage.removeItem("warroom-cast-v2");
+      localStorage.removeItem("warroom-cast-v3");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   // Always show the roster modal on every fresh page load / refresh
   const [launchDismissed, setLaunchDismissed] = useState(false);
@@ -490,14 +454,10 @@ export function WarRoomClient() {
   }, [debateConfig, hasOpinions, history, personaNames, personaStyles, pitch, stopVoice]);
 
   const handleSaveRoster = useCallback((names: PersonaNames, styles: PersonaStyles) => {
-    try {
-      localStorage.setItem(CAST_STORAGE_KEY, JSON.stringify({ names, styles }));
-    } catch {
-      // ignore storage errors
-    }
+    setPersonaNames(sanitizePersonaNames(names));
+    setPersonaStyles(sanitizePersonaStyles(styles));
     setLaunchDismissed(true);
     setManualRosterOpen(false);
-    emitCastChange();
   }, []);
 
   const handleCloseRoster = useCallback(() => {
